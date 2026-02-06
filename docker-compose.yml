@@ -1,0 +1,19 @@
+services:
+  telegram-bot-api:
+    container_name: telegram-bot-api
+    restart: unless-stopped
+    image: aiogram/telegram-bot-api:latest
+    env_file: ".env"
+    ports:
+      - "8081:8081"
+    networks:
+      - telegram_shared
+    volumes:
+      - telegram-bot-api-data:/var/lib/telegram-bot-api
+
+volumes:
+  telegram-bot-api-data:
+
+networks:
+  telegram_shared:
+    external: true
